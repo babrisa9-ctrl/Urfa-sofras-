@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urfa Sofrası Alibabam Lahmacun | Menü</title>
+<style>
+:root{--bg:#f6efe4;--card:#fffaf2;--ink:#2a1a10;--mute:#7a6553;--red:#9c2a1a;--line:#e3d5c0}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1510;--card:#2a1e16;--ink:#f3e8d8;--mute:#b3a08c;--red:#e0705a;--line:#403023}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.4}
+header{padding:28px 18px 14px;text-align:center}
+h1{margin:0;font-size:1.7rem}
+header p{margin:6px 0 0;color:var(--mute);font-size:.95rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--card)}
+.s{padding:0 14px;max-width:720px;margin:0 auto}
+input{width:100%;margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+section{scroll-margin-top:64px}
+h2{margin:26px 0 12px;font-size:1.3rem;color:var(--red);border-bottom:2px solid var(--red);padding-bottom:6px}
+.it{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.it img{width:104px;height:104px;object-fit:cover;flex:none;background:var(--line)}
+.b{padding:12px 14px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.n{font-weight:bold;font-size:1.02rem}
+.d{color:var(--mute);font-size:.88rem;margin-top:2px}
+.p{margin-top:6px;font-weight:bold;color:var(--red)}
+.none{display:none;text-align:center;color:var(--mute);padding:30px 0}
+footer{text-align:center;color:var(--mute);font-size:.82rem;padding:24px 14px 40px}
+</style>
+</head>
+<body>
+<header>
+<h1>Urfa Sofrası Alibabam Lahmacun</h1>
+<p>Dijital Menü</p>
+</header>
+<nav id="nav"></nav>
+<div class="s">
+<input id="q" type="search" placeholder="Menüde ara…" aria-label="Menüde ara">
+<div id="menu"></div>
+<div class="none" id="none">Aradığınız ürün bulunamadı.</div>
+</div>
+<footer>Fiyatlar TL cinsindendir.</footer>
+<script>
+var P="https://res.cloudinary.com/dltmgmchc/image/upload/c_limit,w_420,f_auto,q_auto/v";
+var M=[
+["Dürüm Çeşitleri",[
+"Adana Dürüm|320|1774928242/lubfrg5fjvsem0suajhx.jpg",
+"Urfa Dürüm|320|1774928302/surtbby1v8kjflgrfgko.jpg",
+"Ciğer Dürüm|290|1774928356/zgqfzrqrz3xxmhrmmg4k.jpg",
+"Tavuk Şiş Dürüm|250|1774928427/hgpgydv1hocfmhivgwkx.jpg",
+"Kuşbaşı Dürüm|350|1774928494/mfxe0kw7h5klynwag7vb.jpg",
+"Ekmek Arası Köfte|300|1774928577/tueo5zgn0dtc8xsmkywy.jpg",
+"Çiğköfte Dürüm|120|1774928627/jslb6wqsbgjoxao6vtxx.jpg",
+"Çiğköfte Porsiyon|300|1774928664/woaqrcgjz04loaikyxfu.jpg"]],
+["Lahmacunlar & Pideler",[
+"Özel Lahmacun|180|1774927683/zzdc7k7cucoiovgezjdb.jpg|Özel urfa usulü Lahmacun.",
+"Lahmacun|130|1774927775/nq0mekxomntzdz8xpa0e.jpg",
+"Kıymalı Pide|300|1774927854/lribxy5llfseer8jcfbu.jpg",
+"Kuşbaşılı Pide|340|1774927923/eeqou3zveqyoxdagtxql.jpg",
+"Kaşarlı Pide|250|1774952061/hqnrqy3a15eqvswbeprr.jpg",
+"Kavurmalı Pide|390|1774952677/kvfyts0abjtj0nxkmrz4.jpg",
+"Orta Boy Pizza|300|1774928112/nzx9pmuuxmchqz9nme3t.jpg",
+"Büyük Boy Pizza|420|1774928181/velxu9fxl7ydcbxwjwlc.jpg",
+"Yaprak Kıymalı Pide|350|1774951813/ubm4yyrgm13ps0hltdro.jpg",
+"Kuşbaşı Kaşarlı Pide|340|1787142910/wqvdvt8mosajz52h6cof.jpg",
+"Karışık Pide|340|1787142938/xmmdlexkw9zzjmzhsdpj.jpg"]],
+["Çorbalar",[
+"Mercimek|150|1774929824/vzp6e1gsh8str9ltowsu.jpg",
+"Ezogelin|150|1774929876/mczoempb85qn3jwjkxns.jpg"]],
+["Kebap Çeşitleri",[
+"Adana|530|1774952524/k5bow8j5un068fza4zlm.jpg",
+"Urfa|530|1774952534/dd1rl1ab3lk0mvbxvcoe.jpg",
+"Ciğer|500|1774928991/bvt25ym2cdsrnpud5qdx.jpg",
+"Tavuk Şiş|450|1774929061/af3gvr6rgjiwelt67yoq.webp",
+"Kuşbaşı|700|1774929141/lbo83y2qupgdqrgezair.jpg",
+"Pirzola|630|1774929258/bpbz4vuubfhhu3xvjzm4.webp",
+"Patlıcanlı Kebap|600|1774952449/iwlkphvfaaptjqbh4o9p.webp|2 Şiş patlıcanlı kebap, 3 çeşit ezme, fındık lahmacun.",
+"Domatesli Kebap|600|1774929394/ay8j2cflht9tg0fxqatd.webp",
+"Beyti|600|1774929454/lypcmefcp5xja1olzz6h.jpg",
+"İskender|550|1774929587/dclpegbzoepeyrdqmkf6.jpg",
+"2 Kişilik Karışık|1300|1784574609/a1vxdg9coxlpenhclcu3.png",
+"İsteğe özel karışık kebap||1774952581/mmrmghexmimmwpdwm99x.jpg",
+"Akçaabat Köfte (Porsiyon)|500|1779800485/aqpjicq5tbyfuekd6k9p.png",
+"Malkoçoğlu|400|1780923691/mi5gcubplegg2zpeuhr2.jpg|Lahmacunun içine kebap",
+"Kanat Porsiyon|500|1787142827/jzmstx4wcgldvnrd0ocg.jpg",
+"(1 KG) Kebap 7 Şiş|2500|1787590880/immeujpkqmoehuegftuw.jpg",
+"Şefin Tavsiyesi|500|1787599996/fjonyvwydpg5u47kxhuy.jpg"]],
+["İçecekler",[
+"Ayran|60|1774930156/oceflxvhqal40lxoyley.webp",
+"1L Ayran|120|1774930662/jabvdybtht64wmlbabq1.jpg",
+"Şalgam|80|1774930318/mjwg6jabpbslciksvgot.jpg",
+"Kola|80|1774931084/qqwclsxsgdk3np48qtlu.jpg",
+"1L Kola|120|1774931173/zcwt5iweyyavjsswf9pm.jpg",
+"2.5L Kola|180|1774931180/itpa5os0mwojus6iv0qy.jpg",
+"Su|20|1774930813/hxy56lgfu7i2cx1atw1t.jpg",
+"Soda|50|1787142733/as82dmfg4bz10ahaauo3.jpg"]],
+["Tatlılar",[
+"Künefe|280|1774929941/lwtbjal1myji1pwqujth.jpg",
+"Baklava|280|1774929990/y3fw86gkuejf0sdsduxq.webp",
+"Sütlaç|140|1774930087/qglbycohr7s0ajk2rl7u.jpg"]]
+];
+var nav=document.getElementById('nav'),menu=document.getElementById('menu');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+M.forEach(function(c,i){
+  var a=document.createElement('a');a.href='#k'+i;a.textContent=c[0];nav.appendChild(a);
+  var h='<section id="k'+i+'"><h2>'+esc(c[0])+'</h2>';
+  c[1].forEach(function(r){
+    var f=r.split('|'),v=f[2].split('/');
+    var price=f[1]?Number(f[1]).toLocaleString('tr-TR',{minimumFractionDigits:2})+' ₺':'Fiyat için sorunuz';
+    h+='<div class="it" data-n="'+esc(f[0]).toLocaleLowerCase('tr')+'"><img loading="lazy" onerror="this.remove()" alt="'+esc(f[0])+'" src="'+P+v[0]+'/hyrosqr/foods/'+v[1]+'"><div class="b"><div class="n">'+esc(f[0])+'</div>'+(f[3]?'<div class="d">'+esc(f[3])+'</div>':'')+'<div class="p">'+price+'</div></div></div>';
+  });
+  menu.insertAdjacentHTML('beforeend',h+'</section>');
+});
+document.getElementById('q').addEventListener('input',function(e){
+  var t=e.target.value.toLocaleLowerCase('tr').trim(),any=false;
+  document.querySelectorAll('.it').forEach(function(d){var m=!t||d.dataset.n.indexOf(t)>-1;d.style.display=m?'':'none';if(m)any=true});
+  document.querySelectorAll('section').forEach(function(s){s.style.display=s.querySelector('.it:not([style*="none"])')?'':'none'});
+  document.getElementById('none').style.display=any?'none':'block';
+});
+</script>
+</body>
+</html>
